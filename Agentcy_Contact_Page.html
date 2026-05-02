@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Agentcy. One reply, from a person.</title>
+  <meta name="description" content="No chatbot, no autoresponder, no nurture sequence. One short note from the founder, usually the same day.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Contact Agentcy">
+  <meta property="og:description" content="One reply, from a person. No autoresponder, no nurture sequence. Usually within one business day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://agentcymarketing.com/contact">
+
+  <!-- Inter from Google Fonts. Two weights only. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       Agentcy. Tokens (locked v1.0)
+       Closed system: Ink, Cream, Emerald. Inter 400 + 500 only.
+       ========================================================= */
+    :root {
+      /* Color tokens */
+      --ink:           #0B0B0F;
+      --cream:         #FAFAF7;
+      --emerald:       #0F5132;
+      --emerald-hover: #0A3A24;
+      --emerald-disabled: #3D8A6B;
+
+      /* Ink at opacity (no separate grays) */
+      --ink-90: rgba(11, 11, 15, 0.90);
+      --ink-70: rgba(11, 11, 15, 0.70);
+      --ink-55: rgba(11, 11, 15, 0.55);
+      --ink-40: rgba(11, 11, 15, 0.40);
+      --ink-15: rgba(11, 11, 15, 0.15);
+      --ink-08: rgba(11, 11, 15, 0.08);
+
+      --cream-90: rgba(250, 250, 247, 0.90);
+      --cream-70: rgba(250, 250, 247, 0.70);
+      --cream-15: rgba(250, 250, 247, 0.15);
+
+      /* Semantic surfaces */
+      --bg: var(--cream);
+      --fg1: var(--ink);
+      --fg2: var(--ink-70);
+      --fg3: var(--ink-55);
+      --accent: var(--emerald);
+      --accent-hover: var(--emerald-hover);
+      --rule: var(--ink-15);
+      --rule-soft: var(--ink-08);
+      --focus: var(--emerald);
+
+      /* Type */
+      --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system,
+                   'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --w-regular: 400;
+      --w-medium:  500;
+
+      /* Spacing */
+      --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+      --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+      --s-9: 96px; --s-10: 128px;
+
+      /* Radii */
+      --r-2: 4px; --r-3: 6px; --r-4: 10px;
+
+      /* Motion */
+      --ease-standard: cubic-bezier(0.32, 0.08, 0.24, 1);
+      --dur-1: 120ms;
+      --dur-2: 220ms;
+      --dur-3: 360ms;
+
+      /* Layout */
+      --container-max: 1200px;
+      --container-pad: clamp(20px, 4vw, 48px);
+    }
+
+    /* =========================================================
+       Resets + base
+       ========================================================= */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      background: var(--bg);
+      color: var(--fg1);
+      font-family: var(--font-sans);
+      font-feature-settings: 'cv11', 'ss01', 'ss03';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    body {
+      font-size: 16px;
+      font-weight: var(--w-regular);
+      line-height: 1.65;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: var(--accent); text-decoration: none; transition: color var(--dur-1) var(--ease-standard); }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+    ::selection { background: var(--ink); color: var(--cream); }
+
+    h1, h2, h3, h4 { font-weight: var(--w-medium); }
+    h1 { font-size: clamp(48px, 5.6vw, 76px); letter-spacing: -0.04em; line-height: 1.0; text-wrap: balance; }
+    h2 { font-size: clamp(32px, 3.4vw, 44px); letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
+    h3 { font-size: 22px; letter-spacing: -0.012em; line-height: 1.3; }
+    h4 { font-size: 18px; letter-spacing: -0.01em; line-height: 1.3; }
+    p  { text-wrap: pretty; }
+
+    /* =========================================================
+       Layout primitives
+       ========================================================= */
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: var(--container-pad);
+      padding-right: var(--container-pad);
+    }
+    section { position: relative; }
+
+    .eb {
+      font-weight: var(--w-medium);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0;
+    }
+    .accent-rule {
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      margin: 14px 0 28px;
+      border: 0;
+    }
+
+    /* =========================================================
+       Top nav
+       ========================================================= */
+    .nav {
+      border-bottom: 1px solid var(--rule);
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(8px);
+      -webkit-backdrop-filter: saturate(180%) blur(8px);
+      background: rgba(250, 250, 247, 0.88);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 40px; }
+    .wordmark {
+      font: var(--w-medium) 21px/1 var(--font-sans);
+      letter-spacing: -0.05em;
+      color: var(--ink);
+      display: inline-block;
+    }
+    .wordmark:hover { color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: var(--fg1);
+      font-size: 14px;
+      font-weight: var(--w-regular);
+      letter-spacing: -0.005em;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a.active { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-right .signin { color: var(--fg1); font-size: 14px; }
+    .nav-right .signin:hover { color: var(--accent); }
+
+    /* =========================================================
+       Buttons
+       ========================================================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px;
+      font: var(--w-medium) 14px/1 var(--font-sans);
+      letter-spacing: -0.005em;
+      padding: 12px 18px;
+      border-radius: var(--r-3);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background var(--dur-1) var(--ease-standard),
+                  color var(--dur-1) var(--ease-standard),
+                  border-color var(--dur-1) var(--ease-standard);
+    }
+    .btn-accent { background: var(--accent); color: var(--cream); }
+    .btn-accent:hover { background: var(--accent-hover); color: var(--cream); }
+    .btn-secondary { background: transparent; color: var(--fg1); border-color: var(--ink-15); }
+    .btn-secondary:hover { border-color: var(--ink-40); color: var(--fg1); }
+    .btn-ghost { background: transparent; color: var(--fg1); padding: 12px 0; }
+    .btn-ghost:hover { color: var(--accent); }
+    .btn-ghost .arrow { color: var(--accent); transition: transform var(--dur-1) var(--ease-standard); }
+    .btn-ghost:hover .arrow { transform: translateX(3px); }
+    .btn-large { padding: 14px 22px; font-size: 15px; }
+    .btn-on-ink { background: var(--accent); color: var(--cream); }
+    .btn-on-ink:hover { background: var(--accent-hover); color: var(--cream); }
+    .btn-on-ink-secondary { background: transparent; color: var(--cream); border: 1px solid var(--cream-15); }
+    .btn-on-ink-secondary:hover { background: var(--cream-15); color: var(--cream); }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+    .hero {
+      padding: 96px 0 80px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 14px;
+      border: 1px solid var(--ink-15);
+      border-radius: 999px;
+      font: var(--w-medium) 12px/1 var(--font-sans);
+      letter-spacing: 0.04em;
+      color: var(--fg1);
+      background: var(--cream);
+      margin-bottom: 28px;
+    }
+    .hero-pill .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+    .hero-pill .sep { color: var(--ink-40); }
+    .hero h1 {
+      max-width: 980px;
+      margin-bottom: 22px;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero .lede {
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--fg2);
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      font-size: 14px;
+      color: var(--fg3);
+      line-height: 1.55;
+      max-width: 540px;
+    }
+    .hero-meta a { color: var(--fg2); border-bottom: 1px solid var(--ink-15); padding-bottom: 1px; }
+    .hero-meta a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* =========================================================
+       CONTACT. Left col copy, right col form (mirrors apply pattern)
+       ========================================================= */
+    .contact {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-left h2 {
+      font-size: 40px; letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+    .contact-left .sub {
+      font-size: 17px; line-height: 1.6; color: var(--fg2);
+      max-width: 420px; margin-bottom: 32px;
+    }
+    .contact-points {
+      list-style: none; padding: 0; margin: 0 0 32px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .contact-points li {
+      display: flex; gap: 12px; align-items: flex-start;
+      font-size: 14.5px; line-height: 1.55; color: var(--fg1);
+    }
+    .contact-points .stp {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font: var(--w-medium) 11px/1 var(--font-sans);
+      color: var(--accent);
+      background: var(--cream);
+      margin-top: 1px;
+    }
+
+    /* Direct contact alternatives card */
+    .direct-card {
+      border-top: 1px solid var(--rule);
+      padding-top: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .direct-card .lbl {
+      font: var(--w-medium) 11px/1 var(--font-sans);
+      letter-spacing: 0.08em;
+      color: var(--fg3);
+    }
+    .direct-card .row {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .direct-card .row .k {
+      font-size: 13px; color: var(--fg3);
+    }
+    .direct-card .row .v {
+      font: var(--w-medium) 16px/1.3 var(--font-sans);
+      letter-spacing: -0.012em;
+      color: var(--ink);
+    }
+    .direct-card .row .v a { color: var(--ink); border-bottom: 1px solid var(--ink-15); padding-bottom: 1px; }
+    .direct-card .row .v a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* =========================================================
+       FORM CARD
+       ========================================================= */
+    .form-card {
+      border: 1px solid var(--ink-15);
+      border-radius: var(--r-4);
+      background: var(--cream);
+      padding: 36px 36px 32px;
+    }
+    .form-card .form-eb {
+      font: var(--w-medium) 11px/1 var(--font-sans);
+      letter-spacing: 0.08em; color: var(--fg3);
+      margin-bottom: 14px;
+    }
+    .form-card h3 {
+      font-size: 22px; letter-spacing: -0.012em;
+      margin-bottom: 6px;
+    }
+    .form-card .form-sub {
+      font-size: 14px; line-height: 1.55; color: var(--fg2);
+      margin-bottom: 26px;
+    }
+    .field { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+    .field label {
+      font: var(--w-medium) 12px/1.2 var(--font-sans);
+      letter-spacing: 0.04em;
+      color: var(--fg2);
+      display: block;
+    }
+    .field label .req { color: var(--accent); margin-left: 2px; }
+    .field input, .field select, .field textarea {
+      appearance: none;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border: 1px solid var(--ink-15);
+      border-radius: var(--r-2);
+      background: var(--cream);
+      color: var(--ink);
+      font: var(--w-regular) 15px/1.4 var(--font-sans);
+      letter-spacing: -0.005em;
+      transition: border-color var(--dur-1) var(--ease-standard),
+                  box-shadow var(--dur-1) var(--ease-standard);
+    }
+    .field input::placeholder, .field textarea::placeholder { color: var(--ink-40); }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.15);
+    }
+    .field textarea { min-height: 130px; resize: vertical; }
+    .field .hint {
+      font-size: 12px; color: var(--fg3);
+      display: flex; justify-content: space-between;
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 0; margin-bottom: 22px; }
+    .field-row .field { margin-bottom: 0; }
+
+    /* Reason picker. Segmented radios */
+    .reason-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--ink-15);
+      border-radius: var(--r-2);
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .reason-picker label {
+      padding: 14px 14px;
+      cursor: pointer;
+      border-right: 1px solid var(--ink-08);
+      display: flex; flex-direction: column; gap: 4px;
+      transition: background var(--dur-1) var(--ease-standard),
+                  color var(--dur-1) var(--ease-standard);
+      letter-spacing: -0.005em;
+    }
+    .reason-picker label:last-child { border-right: 0; }
+    .reason-picker input { display: none; }
+    .reason-picker .nm { font: var(--w-medium) 14px/1.2 var(--font-sans); color: var(--ink); }
+    .reason-picker .ds { font-size: 12px; color: var(--fg3); line-height: 1.4; }
+    .reason-picker label:hover { background: var(--ink-08); }
+    .reason-picker label:has(input:checked) {
+      background: var(--ink);
+    }
+    .reason-picker label:has(input:checked) .nm { color: var(--cream); }
+    .reason-picker label:has(input:checked) .ds { color: var(--cream-70); }
+
+    .form-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+    }
+    .form-actions .meta { font-size: 12px; color: var(--fg3); max-width: 260px; line-height: 1.5; }
+    .form-actions .btn { white-space: nowrap; }
+
+    /* Submitted state */
+    .form-submitted {
+      display: none;
+      flex-direction: column; gap: 8px;
+      text-align: left;
+      padding: 30px 0;
+    }
+    .form-submitted .check {
+      width: 36px; height: 36px;
+      background: var(--accent);
+      color: var(--cream);
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .form-submitted h4 { font-size: 22px; letter-spacing: -0.012em; }
+    .form-submitted p { color: var(--fg2); line-height: 1.55; max-width: 420px; }
+
+    .form-card.sent .form-real { display: none; }
+    .form-card.sent .form-submitted { display: flex; }
+
+    /* =========================================================
+       FINAL CTA on Ink
+       ========================================================= */
+    .cta {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 96px 0 104px;
+    }
+    .cta-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+    .cta .cta-eb { color: var(--cream-70); margin-bottom: 0; }
+    .cta-rule { display: block; width: 60px; height: 3px; background: var(--accent); margin: 14px 0 22px; }
+    .cta h2 {
+      color: var(--cream);
+      font-size: clamp(40px, 4.4vw, 56px);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+    .cta .sub {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--cream-70);
+      max-width: 480px;
+    }
+    .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .cta-card-wrap { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    footer {
+      padding: 36px 0;
+      background: var(--cream);
+      border-top: 1px solid var(--rule);
+    }
+    .foot-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px;
+      color: var(--fg3);
+    }
+    .foot-inner .links { display: flex; gap: 22px; }
+    .foot-inner a { color: var(--fg2); }
+    .foot-inner a:hover { color: var(--accent); }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (max-width: 980px) {
+      .hero { padding: 64px 0 56px; }
+      .nav-links { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .form-card { padding: 28px 24px 26px; }
+      .reason-picker { grid-template-columns: 1fr; }
+      .reason-picker label { border-right: 0; border-bottom: 1px solid var(--ink-08); }
+      .reason-picker label:last-child { border-bottom: 0; }
+      .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+      .foot-inner { flex-direction: column; gap: 14px; }
+    }
+    @media (max-width: 600px) {
+      .field-row { grid-template-columns: 1fr; row-gap: 22px; margin-bottom: 22px; }
+      .field-row .field { margin-bottom: 0; }
+      .form-actions { flex-direction: column; align-items: stretch; gap: 16px; }
+      .form-actions .meta { max-width: none; }
+      .form-actions .btn { width: 100%; }
+      .contact { padding: 64px 0; }
+      .cta { padding: 72px 0 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============== NAV ============== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="/" class="wordmark" aria-label="Agentcy home">Agentcy</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/how-it-works">Product</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/about-us">About</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <a class="signin" href="https://app.agentcymarketing.com">Sign in</a>
+        <a class="btn btn-accent" href="/day-zero-access">Day Zero access</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== HERO ============== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-pill">
+        <span class="dot"></span>
+        Contact
+        <span class="sep">·</span>
+        Founder reply within one business day
+      </div>
+      <h1>Talk to a <span class="accent">real human</span>.</h1>
+      <p class="lede">
+        No chatbot, no autoresponder, no nurture sequence. One short note from the founder, usually the same day.
+      </p>
+      <p class="hero-meta">
+        Prefer plain email? <a href="mailto:founder@agentcymarketing.com">founder@agentcymarketing.com</a> reaches the same inbox. Either works.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============== CONTACT FORM ============== -->
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-left">
+        <p class="eb">What happens next</p>
+        <span class="accent-rule"></span>
+        <h2>Three steps. No fluff.</h2>
+        <p class="sub">
+          The friction is light by design. We read every message personally and reply once, with something useful.
+        </p>
+
+        <ul class="contact-points">
+          <li>
+            <span class="stp">1</span>
+            <span>You send a short note. Whatever level of detail feels right. Two sentences is fine.</span>
+          </li>
+          <li>
+            <span class="stp">2</span>
+            <span>The founder reads it personally. Usually within a few hours, never longer than one business day.</span>
+          </li>
+          <li>
+            <span class="stp">3</span>
+            <span>You get one reply. With either an answer, a clarifying question, or a calendar link if a call makes more sense.</span>
+          </li>
+        </ul>
+
+        <div class="direct-card">
+          <span class="lbl">Other ways to reach us</span>
+          <div class="row">
+            <span class="k">Email</span>
+            <span class="v"><a href="mailto:founder@agentcymarketing.com">founder@agentcymarketing.com</a></span>
+          </div>
+          <div class="row">
+            <span class="k">Press and partnerships</span>
+            <span class="v"><a href="mailto:hello@agentcymarketing.com">hello@agentcymarketing.com</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card" id="formCard">
+        <form class="form-real" id="contactForm" novalidate>
+          <p class="form-eb">Get in touch</p>
+          <h3>Tell us a little about you.</h3>
+          <p class="form-sub">
+            We don't sell your data, we don't add you to a list, and we don't auto-reply with a sequence. One email, from a person.
+          </p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">Your name <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Alex Rivera" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email <span class="req">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="alex@yourbusiness.com" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-business">Business name <span class="req">*</span></label>
+            <input id="f-business" name="business" type="text" placeholder="Rivera Med Spa" required>
+          </div>
+
+          <div class="field">
+            <label>What's this about?</label>
+            <div class="reason-picker" role="radiogroup" aria-label="Reason for reaching out">
+              <label>
+                <input type="radio" name="reason" value="day-zero" checked>
+                <span class="nm">Day Zero access</span>
+                <span class="ds">I want one of the founding spots.</span>
+              </label>
+              <label>
+                <input type="radio" name="reason" value="question">
+                <span class="nm">Product question</span>
+                <span class="ds">I have something to ask before I commit.</span>
+              </label>
+              <label>
+                <input type="radio" name="reason" value="other">
+                <span class="nm">Something else</span>
+                <span class="ds">Press, partnership, or just saying hello.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-message">Your message <span class="req">*</span></label>
+            <textarea id="f-message" name="message" maxlength="800" placeholder="A few sentences is plenty. What you do, what you've tried, where you're stuck, or what you're curious about." required></textarea>
+            <div class="hint">
+              <span>Two sentences is fine. So is two paragraphs.</span>
+              <span><span id="charCount">0</span> / 800</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <p class="meta">By submitting you agree to a personal reply from the founder. No newsletter, no sequence.</p>
+            <button class="btn btn-accent btn-large" type="submit">Send message <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+
+        <div class="form-submitted" role="status" aria-live="polite">
+          <span class="check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          <h4>Message received.</h4>
+          <p>
+            You'll hear back from <a href="mailto:founder@agentcymarketing.com">founder@agentcymarketing.com</a> within one business day. If something burns in the meantime, reply to that thread directly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FINAL CTA on Ink ============== -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <div>
+        <p class="eb cta-eb">Already convinced</p>
+        <span class="cta-rule" aria-hidden="true"></span>
+        <h2>If you'd rather skip the conversation, the door is open.</h2>
+        <p class="sub">
+          Day Zero access is open to the first 10 customers. Founding pricing is locked for 12 months on annual plans. After that, pricing returns to standard.
+        </p>
+      </div>
+      <div class="cta-card-wrap">
+        <div class="cta-actions">
+          <a class="btn btn-on-ink btn-large" href="/day-zero-access">Sign up for Day Zero access</a>
+          <a class="btn btn-on-ink-secondary btn-large" href="/how-it-works">See how it works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer>
+    <div class="container foot-inner">
+      <span>© 2026 Agentcy</span>
+      <div class="links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       Form behavior. Wire to Resend or your endpoint of choice
+       in the Next.js build. Right now this just shows the success
+       state on a valid client-side submit.
+       ========================================================= */
+    (function () {
+      const form = document.getElementById('contactForm');
+      const card = document.getElementById('formCard');
+      const note = document.getElementById('f-message');
+      const charCount = document.getElementById('charCount');
+
+      if (note && charCount) {
+        note.addEventListener('input', () => {
+          charCount.textContent = note.value.length;
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          /* TODO: POST form data to Resend or your API route here.
+             Example:
+             fetch('/api/contact', { method: 'POST', body: new FormData(form) })
+               .then(r => r.ok ? card.classList.add('sent') : alert('Something went wrong.')); */
+          card.classList.add('sent');
+          card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+      }
+    })();
+
+    /* Smooth scroll for in-page anchors */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
